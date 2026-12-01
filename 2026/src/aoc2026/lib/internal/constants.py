@@ -1,4 +1,4 @@
-YEAR = 2024
+YEAR = 2026
 MONTH = 12
 URL = f'https://adventofcode.com/{YEAR}'
 USER_AGENT = f'email:sfmalloy.dev@gmail.com repo:https://github.com/sfmalloy/advent-of-code-{YEAR}'
