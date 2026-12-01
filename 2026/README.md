@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-These are my solutions for [Advent of Code 2026](https://adventofcode.com/2026) written in Python 3.15. This repo uses a small [library I mostly wrote in 2023](https://github.com/sfmalloy/advent-of-code-2023/) but has some significant updates this year. The library is used to automate input downloading and solution importing/timing, and includes some common utilities used in writing solutions. It does **not** support answer submission.
+These are my solutions for [Advent of Code 2026](https://adventofcode.com/2026) written in Python 3.15. This repo uses a small [library from 2024](https://github.com/sfmalloy/advent-of-code/tree/main/2024). The library is used to automate input downloading and solution importing/timing, and includes some common utilities used in writing solutions. It does **not** support answer submission.
 
 ## Commands
 
