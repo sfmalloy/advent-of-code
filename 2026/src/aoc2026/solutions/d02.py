@@ -25,7 +25,7 @@ def solve1(instructions: list[int]):
     return pos
 
 
-@advent.solver(2, part=2)
+@advent.solver(2, part=2, reparse=False)
 def solve2(instructions: list[int]):
     counts = [0 for _ in range(MAX_DIST)]
     for c in instructions:
