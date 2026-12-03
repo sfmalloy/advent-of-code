@@ -8,6 +8,7 @@ from ..lib import advent
 def parse(file: TextIOWrapper) -> list[int]:
     return [int(line.strip()) for line in file]
 
+
 @advent.solver(1)
 def solve(ids: list[int]) -> tuple[int, int]:
     counts: Counter[int] = Counter()

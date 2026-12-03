@@ -2,14 +2,7 @@ from io import TextIOWrapper
 
 from ..lib import advent
 
-KEY = {
-    'r': 0,
-    'o': 1,
-    'y': 2,
-    'g': 3,
-    'b': 4,
-    'v': 5
-}
+KEY = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
 
 MAX_DIST = 6
 
@@ -30,6 +23,7 @@ def solve1(instructions: list[int]):
             pos += (c - curr) % MAX_DIST
         curr = c
     return pos
+
 
 @advent.solver(2, part=2)
 def solve2(instructions: list[int]):
