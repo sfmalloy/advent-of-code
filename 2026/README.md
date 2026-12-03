@@ -5,32 +5,51 @@ These are my solutions for [Advent of Code 2026](https://adventofcode.com/2026) 
 ## Commands
 
 ### Run single day
-```
+
+```bash
 uv run start -d <day_number>
 ```
 
 ### Run all days
-```
+
+```bash
 uv run start -a
 ```
 
 ### All flags
-|Flag|Description|
-|:-|:-|
-|`-h, --help`|Show help message.|
-|`-d DAY, --day DAY`|Runs day <d>. If `-f` is not specified, the regular puzzle input is used as input.|
-|`-a, --all`|Run all days.|
-|`-f FILE, --file FILE`|Specify different input file from default.|
-|`-t, --test`|Shorthand for `-f test.in`. Overrides `-f` argument.|
-|`-n NUM_RUNS, --numruns NUM_RUNS`|Specify number of runs to get an average time.|
-|`-x, --hide`|Hide answers from output table, only showing day number and runtime.|
-|`-i, --input`|Download if not cached and print input for the given day.|
-|`-g, --generate`|Generate template solution file for the given day.|
-|`-p {1,2}, --part {1,2}`|Part number to run. If part 2 depends on part 1, then part 1 is still run but only part 2 is output.|
+
+```
+usage: start [-h] [-d DAY | -a] [-f FILE | -t] [-n NUM_RUNS] [-x] [-i] [-g]
+             [-p {1,2}]
+
+options:
+  -h, --help            show this help message and exit
+  -d, --day DAY         Runs day <d>. If -f is not specified, the regular
+                        puzzle input is used as input.
+  -a, --all             Run all days.
+  -f, --file FILE       Specify different input file from default.
+  -t, --test            Shorthand for -f test.in. Overrides -f argument.
+  -n, --numruns NUM_RUNS
+                        Specify number of runs to get an average time.
+  -x, --hide            Hide answers from output table, only showing day
+                        number and runtime.
+  -i, --input           Download if not cached and print input for the given
+                        day.
+  -g, --generate        Generate template solution file for the given day.
+  -p, --part {1,2}      Part number to run. If part 2 depends on part 1, then
+                        part 1 is still run but only part 2 is output.
+```
+
+You can also print the above by doing
+
+```bash
+uv run start --help
+```
 
 ## Dependencies
 The solutions themselves (unless otherwise stated later) rely only on whatever is in the Python standard library at the time. The runner library uses some outside dependencies for downloading input and loading environment variables. To install simply run:
-```
+
+```bash
 uv sync
 ```
 
@@ -40,6 +59,7 @@ This library can dynamically add solutions (solver functions) without modifying 
 Your solver function must accept at least one parameter which either is the file input of type `TextIOWrapper`, OR input parsed in a way that you define in a custom parser function (examples shown below). 
 
 ### Without parser function:
+
 ```py
 from lib import advent
 from io import TextIOWrapper
@@ -53,6 +73,7 @@ def solve(file: TextIOWrapper):
 ```
 
 ### With custom parser:
+
 ```py
 from lib import advent
 from io import TextIOWrapper
@@ -71,6 +92,7 @@ def solve(lines: list[str]):
 ```
 
 An input parser can also return multiple arguments in a tuple, and be passed as seperate arguments to each solver for that day. For example:
+
 ```py
 from lib import advent
 from io import TextIOWrapper

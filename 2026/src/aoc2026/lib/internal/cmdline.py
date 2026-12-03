@@ -15,22 +15,27 @@ class AdventNamespace(Namespace):
 
 def load_arguments() -> AdventNamespace:
     parser: ArgumentParser = ArgumentParser()
-    parser.add_argument(
+
+    day_group = parser.add_mutually_exclusive_group()
+    day_group.add_argument(
         '-d',
         '--day',
         dest='day',
         type=int,
         help='Runs day <d>. If -f is not specified, the regular puzzle input is used as input.',
     )
-    parser.add_argument('-a', '--all', action='store_true', dest='run_all', default=False, help='Run all days.')
-    parser.add_argument('-f', '--file', dest='file', help='Specify different input file from default.')
-    parser.add_argument(
+    day_group.add_argument('-a', '--all', action='store_true', dest='run_all', default=False, help='Run all days.')
+
+    file_group = parser.add_mutually_exclusive_group()
+    file_group.add_argument('-f', '--file', dest='file', help='Specify different input file from default.')
+    file_group.add_argument(
         '-t',
         '--test',
         action='store_true',
         dest='use_test_input',
         help='Shorthand for -f test.in. Overrides -f argument.',
     )
+
     parser.add_argument(
         '-n', '--numruns', dest='num_runs', default=1, type=int, help='Specify number of runs to get an average time.'
     )
