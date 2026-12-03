@@ -2,7 +2,7 @@ from io import TextIOWrapper
 
 from ..lib import advent
 
-KEY = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
+KEY = {c: i for i, c in enumerate('roygbv')}
 
 MAX_DIST = 6
 
