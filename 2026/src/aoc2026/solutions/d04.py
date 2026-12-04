@@ -28,14 +28,7 @@ def min_chunk_size(barcode: str) -> int:
 def check_size(barcode: str, size: int) -> bool:
     if size == len(barcode):
         return True
-    chunks = chunk(barcode, size)
-    for i in range(size):
-        if not index_equal(chunks, i):
-            return False
-    return True
 
-
-def chunk(barcode: str, size: int) -> list[str]:
     chunks: list[str] = []
     offset = 0
     while offset < len(barcode):
@@ -43,7 +36,11 @@ def chunk(barcode: str, size: int) -> list[str]:
         offset += size
     while len(chunks[-1]) < size:
         chunks[-1] += '?'
-    return chunks
+
+    for i in range(size):
+        if not index_equal(chunks, i):
+            return False
+    return True
 
 
 def index_equal(chunks: list[str], i: int) -> bool:
