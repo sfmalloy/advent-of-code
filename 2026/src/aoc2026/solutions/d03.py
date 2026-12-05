@@ -6,12 +6,12 @@ from ..lib.common.vec import Vec2
 
 
 @advent.parser(3)
-def parse(file: TextIOWrapper):
+def parse(file: TextIOWrapper) -> list[list[bool]]:
     return [[c == '#' for c in line.strip()] for line in file]
 
 
 @advent.solver(3, part=1)
-def solve1(grid: list[list[bool]]):
+def solve1(grid: list[list[bool]]) -> int:
     squares = 0
     for r, row in enumerate(grid):
         for c, col in enumerate(row):
@@ -28,7 +28,7 @@ def solve1(grid: list[list[bool]]):
 
 
 @advent.solver(3, part=2)
-def solve2(grid: list[list[bool]]):
+def solve2(grid: list[list[bool]]) -> int:
     points: set[Vec2] = set()
     for r, row in enumerate(grid):
         for c, col in enumerate(row):

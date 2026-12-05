@@ -9,12 +9,12 @@ def parse(file: TextIOWrapper):
 
 
 @advent.solver(4, part=1)
-def solve1(barcodes: list[str]):
+def solve1(barcodes: list[str]) -> int:
     return sum(min_chunk_size(barcode) for barcode in barcodes)
 
 
 @advent.solver(4, part=2)
-def solve2(barcodes: list[str]):
+def solve2(barcodes: list[str]) -> int:
     return min_chunk_size(''.join(barcodes))
 
 

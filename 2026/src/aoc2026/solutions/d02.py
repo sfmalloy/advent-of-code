@@ -8,12 +8,12 @@ MAX_DIST = 6
 
 
 @advent.parser(2)
-def parse(file: TextIOWrapper):
+def parse(file: TextIOWrapper) -> list[int]:
     return [KEY[c] for c in file.read().strip()]
 
 
 @advent.solver(2, part=1)
-def solve1(instructions: list[int]):
+def solve1(instructions: list[int]) -> int:
     curr = KEY['r']
     pos = 0
     for c in instructions:
@@ -26,7 +26,7 @@ def solve1(instructions: list[int]):
 
 
 @advent.solver(2, part=2, reparse=False)
-def solve2(instructions: list[int]):
+def solve2(instructions: list[int]) -> int:
     counts = [0 for _ in range(MAX_DIST)]
     for c in instructions:
         counts[c] += 1
