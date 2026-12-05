@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from io import TextIOWrapper
+from sys import setrecursionlimit
 from typing import Literal
 
 from ..lib import advent
@@ -34,22 +35,36 @@ def parse(file: TextIOWrapper):
 
 @advent.solver(5, part=1)
 def solve1(buttons: list[Button]):
-    return sum(search(buttons, 3))
+    return sum(search1(buttons))
 
 
 @advent.solver(5, part=2)
 def solve2(buttons: list[Button]):
-    return 0
+    # TODO: replace this maybe someday :P
+    setrecursionlimit(10000)
+
+    seen = set()
+    search2(buttons, seen)
+    return sum(seen)
 
 
-def search(buttons: list[Button], max_depth: int, value: int = 0, depth: int = 0) -> set[int]:
+def search1(buttons: list[Button], value: int = 0, depth: int = 0) -> set[int]:
     seen = {value}
-    if depth == max_depth:
+    if depth == 3:
         return seen
     for button in buttons:
         button_value = press(button, value)
-        seen |= search(buttons, max_depth, button_value, depth + 1)
+        seen |= search1(buttons, button_value, depth + 1)
     return seen
+
+
+def search2(buttons: list[Button], seen: set[int], value: int = 0) -> None:
+    seen.add(value)
+    for button in buttons:
+        button_value = press(button, value)
+        if button_value > 9999 or button_value in seen:
+            continue
+        search2(buttons, seen, button_value)
 
 
 def press(button: Button, value: int) -> int:
