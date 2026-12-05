@@ -1,6 +1,6 @@
+from collections import deque
 from dataclasses import dataclass
 from io import TextIOWrapper
-from sys import setrecursionlimit
 from typing import Literal
 
 from ..lib import advent
@@ -40,12 +40,7 @@ def solve1(buttons: list[Button]):
 
 @advent.solver(5, part=2)
 def solve2(buttons: list[Button]):
-    # TODO: replace this maybe someday :P
-    setrecursionlimit(10000)
-
-    seen = set()
-    search2(buttons, seen)
-    return sum(seen)
+    return sum(search2(buttons))
 
 
 def search1(buttons: list[Button], value: int = 0, depth: int = 0) -> set[int]:
@@ -58,13 +53,21 @@ def search1(buttons: list[Button], value: int = 0, depth: int = 0) -> set[int]:
     return seen
 
 
-def search2(buttons: list[Button], seen: set[int], value: int = 0) -> None:
-    seen.add(value)
-    for button in buttons:
-        button_value = press(button, value)
-        if button_value > 9999 or button_value in seen:
-            continue
-        search2(buttons, seen, button_value)
+def search2(buttons: list[Button]) -> set[int]:
+    q = deque()
+    seen = set()
+    q.append(0)
+
+    while q:
+        value = q.popleft()
+        seen.add(value)
+
+        for button in buttons:
+            button_value = press(button, value)
+            if button_value > 9999 or button_value in seen:
+                continue
+            q.appendleft(button_value)
+    return seen
 
 
 def press(button: Button, value: int) -> int:
