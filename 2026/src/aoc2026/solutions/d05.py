@@ -35,25 +35,25 @@ def parse(file: TextIOWrapper):
 
 @advent.solver(5, part=1)
 def solve1(buttons: list[Button]):
-    return sum(search1(buttons))
+    q: deque[tuple[int, int]] = deque()
+    seen: set[int] = set()
+    q.append((0, 0))
+
+    while q:
+        value, depth = q.popleft()
+        seen.add(value)
+        if depth == 3:
+            continue
+
+        for button in buttons:
+            button_value = press(button, value)
+            q.appendleft((button_value, depth + 1))
+
+    return sum(seen)
 
 
-@advent.solver(5, part=2)
+@advent.solver(5, part=2, reparse=False)
 def solve2(buttons: list[Button]):
-    return sum(search2(buttons))
-
-
-def search1(buttons: list[Button], value: int = 0, depth: int = 0) -> set[int]:
-    seen = {value}
-    if depth == 3:
-        return seen
-    for button in buttons:
-        button_value = press(button, value)
-        seen |= search1(buttons, button_value, depth + 1)
-    return seen
-
-
-def search2(buttons: list[Button]) -> set[int]:
     q = deque()
     seen = set()
     q.append(0)
@@ -67,7 +67,8 @@ def search2(buttons: list[Button]) -> set[int]:
             if button_value > 9999 or button_value in seen:
                 continue
             q.appendleft(button_value)
-    return seen
+
+    return sum(seen)
 
 
 def press(button: Button, value: int) -> int:
