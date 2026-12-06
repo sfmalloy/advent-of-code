@@ -6,6 +6,8 @@ import math
 
 
 def magnitude(num: int) -> int:
+    if num == 0:
+        return 1
     return int(math.log10(num) + 1)
 
 

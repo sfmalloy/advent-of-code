@@ -1,3 +1,4 @@
+import math
 from collections import deque
 from dataclasses import dataclass
 from io import TextIOWrapper
@@ -81,9 +82,22 @@ def press(button: Button, value: int) -> int:
         case 'div':
             value //= button.primary
         case 'swp':
-            value = int(str(value).replace(str(button.primary), str(button.secondary)))
+            value = swap_digits(button.primary, button.secondary, value)
         case 'oct':
             value = int(oct(value)[2:])
         case 'bksp':
             value //= 10
     return value
+
+
+def swap_digits(src: int, dst: int, value: int) -> int:
+    new = 0
+    pow10 = 10 ** (int(math.log10(value or 1)))
+    while pow10 > 0:
+        digit = (value % (pow10 * 10)) - (value % (pow10))
+        if digit == (src * pow10):
+            new += dst * (pow10)
+        else:
+            new += digit
+        pow10 //= 10
+    return new
