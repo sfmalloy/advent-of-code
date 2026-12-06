@@ -137,8 +137,8 @@ class XYDir:
     ALL = frozenset({N, S, E, W})
 
     @staticmethod
-    def opposite(d: Self):
-        return XYDir._opposite[d]
+    def opposite(d: Vec2):
+        return XYDir._opposite.get(d)
 
 
 class RCDir:
