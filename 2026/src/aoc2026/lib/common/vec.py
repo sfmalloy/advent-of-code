@@ -91,6 +91,9 @@ class Vec2:
     def normalized(self):
         return self / self.magnitude()
 
+    def midpoint(self, other: 'Vec2'):
+        return Vec2((self.x + other.x) // 2, (self.y + other.y) // 2)
+
     def in_bounds_xy(
         self, grid: list[list[Any]], lower_limit_x=0, lower_limit_y=0, upper_limit_x=None, upper_limit_y=None
     ):
@@ -119,6 +122,9 @@ class Vec2:
 
     def __repr__(self) -> str:
         return f'({self._x_or_r}, {self._y_or_c})'
+
+    def answer_format(self) -> str:
+        return f'{self.x},{self.y}'
 
 
 class XYDir:
