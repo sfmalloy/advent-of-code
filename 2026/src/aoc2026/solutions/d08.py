@@ -1,5 +1,4 @@
 import math
-from collections import deque
 from io import TextIOWrapper
 
 from ..lib import advent
@@ -23,24 +22,15 @@ def solve2(seed: str, start: int, length: int):
 
 def word(seed: str, start: int, length: int):
     start -= 1  # haha, off-by-one go brrr
-    indices = [index(t, len(seed)) for t in range(start, start + length)]
-
-    q = deque(c for c in seed)
-    i = 0
-    curr_length = len(seed)
-    big = [s for s in seed]
-    while len(big) <= max(indices):
-        for k in range(i, -1, -1):
-            big.append(q[k])
-            q.append(q[k])
-        q.popleft()
-        i += 1
-        curr_length += i
-
-    return ''.join([big[x] for x in indices])
+    indices = []
+    for index in range(start, start + length):
+        while index > len(seed):
+            index = back_index(index, len(seed))
+        indices.append(index)
+    return ''.join([seed[x] for x in indices])
 
 
-def index(t: int, seed: int) -> int:
+def back_index(t: int, seed: int) -> int:
     # I could simplify this a bit but this is how I wrote it out
     # on paper so I'm leaving it like this
     base = math.floor((-1 + math.sqrt(1 + 8 * t - 8 * seed)) / 2)
