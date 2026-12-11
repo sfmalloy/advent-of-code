@@ -24,7 +24,7 @@ def word(seed: str, start: int, length: int):
     start -= 1  # haha, off-by-one go brrr
     indices = []
     for index in range(start, start + length):
-        while index > len(seed):
+        while index >= len(seed):
             index = back_index(index, len(seed))
         indices.append(index)
     return ''.join([seed[x] for x in indices])
