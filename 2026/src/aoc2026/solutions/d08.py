@@ -15,7 +15,7 @@ def solve1(seed: str, start: int, length: int) -> str:
     return word(seed, start, length)
 
 
-@advent.solver(8, part=2)
+@advent.solver(8, part=2, reparse=False)
 def solve2(seed: str, start: int, length: int):
     return word(seed, start + 100000000000000, length)
 
