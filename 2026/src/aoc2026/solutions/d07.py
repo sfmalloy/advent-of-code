@@ -140,11 +140,11 @@ def solve2(instructions: list[Instruction]):
         x_matrix.append(x_row)
         y_matrix.append(y_row)
 
-    row_echelon(x_matrix)
-    row_echelon(x_matrix[::-1])
+    reduce_matrix(x_matrix)
+    reduce_matrix(x_matrix[::-1])
 
-    row_echelon(y_matrix)
-    row_echelon(y_matrix[::-1])
+    reduce_matrix(y_matrix)
+    reduce_matrix(y_matrix[::-1])
 
     x = 0
     y = 0
@@ -159,7 +159,7 @@ def solve2(instructions: list[Instruction]):
     return f'{int(x)},{int(y)}'
 
 
-def row_echelon(m: list[list[int | float]]):
+def reduce_matrix(m: list[list[int | float]]):
     R = 0
     while R < len(m):
         C = 0
