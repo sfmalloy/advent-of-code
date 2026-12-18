@@ -25,7 +25,7 @@ class Instruction:
             case 'offset':
                 return f'{self.node} = {self.v} + {self.offset_node}'
             case 'midpoint':
-                return f'{self.node} = {self.left_node} + {self.right_node} / 2'
+                return f'{self.node} = ({self.left_node} + {self.right_node}) / 2'
 
     def __str__(self) -> str:
         return self.__repr__()
