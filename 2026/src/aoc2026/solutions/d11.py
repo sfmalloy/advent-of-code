@@ -13,7 +13,7 @@ class Expression:
     pivot: int | None = None
     comparator: Literal['lt', 'gt'] | None = None
 
-    def apply(self, num: int | float) -> int | float:
+    def apply[T: (int, float)](self, num: T) -> T:
         if self.comparator:
             assert self.pivot
             if self.comparator == 'lt' and num >= self.pivot:
